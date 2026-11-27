@@ -3405,16 +3405,6 @@
     <div class="ne-block ne-hero">
       <div class="ne-glow" aria-hidden="true"></div>
       <img class="ne-logo" src="imagen/logo-av69.png" onerror="this.onerror=null;this.src='imagen/AV69.png'" alt="AutismoVision 4ª edición">
-      <div class="ne-info">
-        <div class="ne-text">La nueva edición comienza en</div>
-        <div class="countdown" data-target="2026-11-27T19:00:00+01:00">
-          <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Días</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Horas</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Min</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Seg</span></div>
-        </div>
-        <div class="cd-done" style="display:none;">¡La nueva edición ya ha comenzado! 🔥</div>
-      </div>
     </div>
     <div class="other-comps-badge" onclick="openOtherCompsModal()">Otras competiciones</div>
     <div class="hero-edition-badge">✦ Eurovisión vamos a por ti 😈 ✦</div>
@@ -3577,16 +3567,6 @@
     </div>
 
     <div class="edition-tabs-content" id="edition-4">
-      <div class="ne-block">
-        <div class="ne-text">La nueva edición empieza en</div>
-        <div class="countdown" data-target="2026-11-27T19:00:00+01:00">
-          <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Días</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Horas</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Min</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Seg</span></div>
-        </div>
-        <div class="cd-done" style="display:none;">¡La nueva edición ya ha comenzado! 🔥</div>
-      </div>
     </div>
   </section>
 
@@ -3656,16 +3636,6 @@
 
     <!-- 4ª Edición: AV69 (Pestaña principal 4) -->
     <div class="ranking-content" id="ranking-tab-4" style="display:none;">
-      <div class="ne-block">
-        <div class="ne-text">La nueva edición empieza en</div>
-        <div class="countdown" data-target="2026-11-27T19:00:00+01:00">
-          <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Días</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Horas</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Min</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Seg</span></div>
-        </div>
-        <div class="cd-done" style="display:none;">¡La nueva edición ya ha comenzado! 🔥</div>
-      </div>
     </div>
 
     <!-- Ranking Global -->
@@ -3741,16 +3711,6 @@
       </div>
       <div class="barras-museum-grid" id="barras-museum-grid"></div>
       <div id="barras-ne" style="display:none;">
-        <div class="ne-block">
-          <div class="ne-text">La nueva edición empieza en</div>
-          <div class="countdown" data-target="2026-11-27T19:00:00+01:00">
-            <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Días</span></div>
-            <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Horas</span></div>
-            <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Min</span></div>
-            <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Seg</span></div>
-          </div>
-          <div class="cd-done" style="display:none;">¡La nueva edición ya ha comenzado! 🔥</div>
-        </div>
       </div>
     </div>
 
@@ -3835,16 +3795,6 @@
     </div>
     <div id="awards-container"></div>
     <div id="awards-ne" style="display:none;">
-      <div class="ne-block">
-        <div class="ne-text">La nueva edición empieza en</div>
-        <div class="countdown" data-target="2026-11-27T19:00:00+01:00">
-          <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Días</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Horas</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Min</span></div>
-          <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Seg</span></div>
-        </div>
-        <div class="cd-done" style="display:none;">¡La nueva edición ya ha comenzado! 🔥</div>
-      </div>
     </div>
   </section>
 
@@ -5484,48 +5434,6 @@
           ring.classList.remove('cc-hover');
         }
       });
-    })();
-  </script>
-  <script>
-    (function () {
-      function setDigits(el, str) {
-        if (el.dataset.val === str) return;
-        const first = !el.dataset.val;
-        if (el.children.length !== str.length) {
-          el.innerHTML = [...str].map(c => `<span class="cd-digit"><span class="cd-d">${c}</span></span>`).join('');
-        } else {
-          [...str].forEach((c, i) => {
-            const box = el.children[i];
-            const cur = box.querySelector('.cd-d:not(.out)');
-            if (cur && cur.textContent === c) return;
-            const nw = document.createElement('span');
-            nw.className = 'cd-d' + (first ? '' : ' in');
-            nw.textContent = c;
-            if (cur) { cur.classList.add('out'); setTimeout(() => cur.remove(), 600); }
-            box.appendChild(nw);
-            setTimeout(() => nw.classList.remove('in'), 600);
-          });
-        }
-        el.dataset.val = str;
-      }
-      function tick() {
-        document.querySelectorAll('.countdown').forEach(cd => {
-          const diff = new Date(cd.dataset.target) - new Date();
-          const done = cd.nextElementSibling;
-          if (diff <= 0) {
-            cd.style.display = 'none';
-            if (done) done.style.display = 'block';
-            return;
-          }
-          const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
-            m = Math.floor(diff / 6e4) % 60, sec = Math.floor(diff / 1e3) % 60;
-          const pad = n => String(n).padStart(2, '0');
-          const v = { d: pad(d), h: pad(h), m: pad(m), s: pad(sec) };
-          cd.querySelectorAll('[data-cd]').forEach(el => setDigits(el, v[el.dataset.cd]));
-        });
-      }
-      tick();
-      setInterval(tick, 1000);
     })();
   </script>
 </body>

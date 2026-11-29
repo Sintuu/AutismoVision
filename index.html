@@ -3563,6 +3563,30 @@
     </div>
 
     <div class="edition-tabs-content" id="edition-4">
+      <div class="player-layout">
+        <div class="playlist-panel">
+          <div class="playlist-header"><span>Lista de reproducción</span><span class="playlist-count"
+              id="count-4"></span></div>
+          <div class="playlist-list" id="playlist-4"></div>
+        </div>
+        <div class="video-panel">
+          <div class="video-wrapper">
+            <iframe id="player-4" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+            <div class="video-placeholder" id="video-placeholder-4">
+              <div class="vp-icon">▶</div>
+              <div class="vp-text">Selecciona una canción</div>
+              <div class="vp-subtext">Haz clic en cualquier canción de la lista para reproducirla aquí</div>
+            </div>
+          </div>
+          <div class="now-playing-bar">
+            <span class="npb-label">▶ Reproduciendo</span>
+            <div class="npb-title" id="npb-title-4">Ninguna canción seleccionada</div>
+            <div class="npb-creator" id="npb-artist-4">—</div>
+            <div class="npb-meta" id="npb-meta-4"></div>
+            <div class="npb-hint" id="npb-hint-4">Haz clic en una canción de la lista para escucharla aquí mismo</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3575,8 +3599,10 @@
     <p class="section-subtitle">Revive las clasificaciones de todas las ediciones.</p>
 
     <div class="edition-tabs" id="ranking-tabs">
+      <!-- Pestaña AV69 desactivada (quitar los comentarios para reactivarla)
       <button class="tab-btn logo-tab" onclick="switchRanking(4, this)" aria-label="4ª Edición · AV69"
         title="4ª Edición · AV69"><img src="imagen/AV69.png" alt="4ª Edición · AV69"></button>
+      -->
       <button class="tab-btn logo-tab active" onclick="switchRanking(0, this)" aria-label="3ª Edición · AV4801"
         title="3ª Edición · AV4801"><img src="imagen/logoAV4801.png" alt="3ª Edición · AV4801"></button>
       <button class="tab-btn logo-tab" onclick="switchRanking(1, this)" aria-label="2ª Edición · AV3"
@@ -3780,8 +3806,10 @@
       musical.</p>
 
     <div class="edition-tabs" id="awards-tabs">
+      <!-- Pestaña AV69 desactivada (quitar los comentarios para reactivarla)
       <button class="tab-btn logo-tab" onclick="switchAwards(4, this)" aria-label="4ª Edición · AV69"
         title="4ª Edición · AV69"><img src="imagen/AV69.png" alt="4ª Edición · AV69"></button>
+      -->
       <button class="tab-btn logo-tab active" onclick="switchAwards(3, this)" aria-label="3ª Edición · AV4801"
         title="3ª Edición · AV4801"><img src="imagen/logoAV4801.png" alt="3ª Edición · AV4801"></button>
       <button class="tab-btn logo-tab" onclick="switchAwards(2, this)" aria-label="2ª Edición · AV3"
@@ -3997,8 +4025,27 @@
       "Los Pollos Familys REMIX": "VrH-9RvO0uc",
       "Other Adventure": "ZQUsCHZp9-Y",
       "The Victory is here": "Yp5xxQnP2nU",
-      "El Rap de Minecraft REMASTERED": "dXJmEnRBAAA"
+      "El Rap de Minecraft REMASTERED": "dXJmEnRBAAA",
+
+      // 4ª Edición · AV69
+      "Ola chicos no se que poner, abro donaciones para cualquier judio que quiera donar": "VNxXRQWfLtY",
+      "Urethra": "FzHL9NFUF3Q",
+      "3 de la mañana": "AcCr3KkJZm4",
+      "Jamon Fan": "G14k5Wl6V_U",
+      "Otro cordero al matadero": "mMJq_q6EAYc",
+      "Cortocircuito en el salon": "huyr2cwQxvc",
+      "Una panza hambrienta": "xTEKs6usB9g"
     };
+
+    const SONGS_AV69 = [
+      { title: 'Ola chicos no se que poner, abro donaciones para cualquier judio que quiera donar', artist: 'Borja' },
+      { title: 'Urethra', artist: 'Sintu_' },
+      { title: '3 de la mañana', artist: 'Sintu_' },
+      { title: 'Jamon Fan', artist: 'Sintu_' },
+      { title: 'Otro cordero al matadero', artist: 'Sintu_' },
+      { title: 'Cortocircuito en el salon', artist: 'Superpajas33' },
+      { title: 'Una panza hambrienta', artist: 'Sintu_ & Borja' },
+    ];
 
     const SONGS_EXTRAS = [
       { title: 'Eject', artist: '' },
@@ -4335,6 +4382,8 @@
       SONGS_ED2.forEach(s => { if (matches(s.artist)) list.push({ ...s, edition: '2ª Edición', edNum: 2, maxScore: 43, origIndex: SONGS_ED2.indexOf(s) }); });
       SONGS_AV.forEach(s => { if (matches(s.artist)) list.push({ ...s, edition: '3ª Edición - AV4801', edNum: 3, maxScore: 43, origIndex: SONGS_AV.indexOf(s) }); });
       SONGS_EXTRAS.forEach(s => { if (s.artist && matches(s.artist)) list.push({ ...s, edition: 'Extras', edNum: 4, score: 0, maxScore: 0, origIndex: 99 }); });
+      // 4ª Edición (AV69): aún sin puntuar (maxScore 0), así que no entra en medias, puesto medio ni mejor canción
+      SONGS_AV69.forEach(s => { if (s.artist && matches(s.artist)) list.push({ ...s, edition: '4ª Edición - AV69', edNum: 5, score: 0, maxScore: 0, origIndex: 99 }); });
 
       // Añadir etiquetas de los premios ganados
       list.forEach(s => {
@@ -4481,7 +4530,8 @@
         ...SONGS_AV.map(s => ({ ...s, edIdx: 0 })),
         ...SONGS_ED2.map(s => ({ ...s, edIdx: 1 })),
         ...SONGS_ED1.map(s => ({ ...s, edIdx: 2 })),
-        ...SONGS_EXTRAS.map(s => ({ ...s, edIdx: 3 }))
+        ...SONGS_EXTRAS.map(s => ({ ...s, edIdx: 3 })),
+        ...SONGS_AV69.map(s => ({ ...s, edIdx: 4 }))
       ];
 
       const random = allSongs[Math.floor(Math.random() * allSongs.length)];
@@ -4492,10 +4542,10 @@
     //  UI RENDERING & TABS
     // ════════════════════════════════════════════
     function buildPlaylistUI(edIdx) {
-      const songs = edIdx === 0 ? SONGS_AV : edIdx === 1 ? SONGS_ED2 : edIdx === 2 ? SONGS_ED1 : SONGS_EXTRAS;
+      const songs = edIdx === 0 ? SONGS_AV : edIdx === 1 ? SONGS_ED2 : edIdx === 2 ? SONGS_ED1 : edIdx === 4 ? SONGS_AV69 : SONGS_EXTRAS;
       const listEl = document.getElementById(`playlist-${edIdx}`);
       const countEl = document.getElementById(`count-${edIdx}`);
-      const sorted = (edIdx === 0 || edIdx === 3) ? songs : [...songs].sort((a, b) => b.score - a.score);
+      const sorted = (edIdx === 0 || edIdx === 3 || edIdx === 4) ? songs : [...songs].sort((a, b) => b.score - a.score);
       countEl.textContent = sorted.length;
 
       listEl.innerHTML = sorted.map((s, i) => `
@@ -4512,7 +4562,7 @@
 
     // Datos de una canción de la lista de reproducción (puntuación, puesto, premios, gala…)
     function songInfo(edIdx, title) {
-      const cfg = { 0: [SONGS_AV, 3, 43], 1: [SONGS_ED2, 2, 43], 2: [SONGS_ED1, 1, 10], 3: [SONGS_EXTRAS, 0, 0] }[edIdx];
+      const cfg = { 0: [SONGS_AV, 3, 43], 1: [SONGS_ED2, 2, 43], 2: [SONGS_ED1, 1, 10], 3: [SONGS_EXTRAS, 0, 0], 4: [SONGS_AV69, 0, 0] }[edIdx];
       if (!cfg) return null;
       const [arr, edNum, max] = cfg;
       const i = arr.findIndex(x => _normT(x.title) === _normT(title));
@@ -4525,6 +4575,7 @@
 
     function npbMetaHTML(edIdx, info) {
       if (!info) return '';
+      if (edIdx === 4) return '<span class="npb-chip">🆕 4ª Edición · AV69</span>';
       if (!info.edNum) return '<span class="npb-chip">✦ Canción extra</span>';
       const chips = [];
       chips.push(`<span class="npb-chip score">⭐ ${info.song.score}<small>/ ${info.max}</small></span>`);
@@ -4572,7 +4623,7 @@
     });
 
     function pauseEditionPlayers() {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         const f = document.getElementById(`player-${i}`);
         if (f && f.src) {
           try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (e) { }
@@ -5157,12 +5208,12 @@
       }
 
       // Populate Total Global Songs
-      const globalTotalSongs = SONGS_ED1.length + SONGS_ED2.length + SONGS_AV.length + SONGS_EXTRAS.length;
+      const globalTotalSongs = SONGS_ED1.length + SONGS_ED2.length + SONGS_AV.length + SONGS_EXTRAS.length + SONGS_AV69.length;
       const totalSongsEl = document.getElementById('global-total-songs');
       if (totalSongsEl) totalSongsEl.textContent = globalTotalSongs;
 
       // Initializations
-      for (let i = 0; i < 4; i++) buildPlaylistUI(i);
+      for (let i = 0; i < 5; i++) buildPlaylistUI(i);
       buildContestants();
       buildSecondaryAwards();
       renderRankings();

@@ -4034,7 +4034,8 @@
       "Jamon Fan": "G14k5Wl6V_U",
       "Otro cordero al matadero": "mMJq_q6EAYc",
       "Cortocircuito en el salon": "huyr2cwQxvc",
-      "Una panza hambrienta": "xTEKs6usB9g"
+      "Una panza hambrienta": "xTEKs6usB9g",
+      "El Incidente de Jupiter": "z0mOUbSvM0k"
     };
 
     const SONGS_AV69 = [
@@ -4045,6 +4046,7 @@
       { title: 'Otro cordero al matadero', artist: 'Sintu_' },
       { title: 'Cortocircuito en el salon', artist: 'Superpajas33' },
       { title: 'Una panza hambrienta', artist: 'Sintu_ & Borja' },
+      { title: 'El Incidente de Jupiter', artist: 'Sintu_' },
     ];
 
     const SONGS_EXTRAS = [
@@ -4612,15 +4614,8 @@
     }
 
 
-    // Pausar el reproductor (y el emergente) al salir de la pestaña del navegador
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) return;
-      pauseEditionPlayers();
-      const mf = document.getElementById('modalIframe');
-      if (mf && mf.src) {
-        try { mf.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); } catch (e) { }
-      }
-    });
+    // La música sigue sonando al cambiar de pestaña del navegador o ir a segundo plano.
+    // Solo se pausa al cambiar de pestaña de edición (ver switchEdition).
 
     function pauseEditionPlayers() {
       for (let i = 0; i < 5; i++) {
